@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Template - Documentation</title>
+    <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+    <div class="docs-container">
+        <aside class="docs-sidebar">
+            <div class="docs-logo">
+                <h2>Portfolio Docs</h2>
+            </div>
+            <nav class="docs-nav">
+                <a href="#getting-started" class="docs-nav-link active">Getting Started</a>
+                <a href="#structure" class="docs-nav-link">File Structure</a>
+                <a href="#customization" class="docs-nav-link">Customization</a>
+                <a href="#form-setup" class="docs-nav-link">Form Setup</a>
+                <a href="#deployment" class="docs-nav-link">Deployment</a>
+                <a href="#features" class="docs-nav-link">Features</a>
+                <a href="#support" class="docs-nav-link">Support</a>
+            </nav>
+        </aside>
+        
+        <main class="docs-content">
+            <section id="getting-started" class="docs-section">
+                <h1>Personal Portfolio Template - Documentation</h1>
+                <p class="lead">Thank you for purchasing this template! This documentation will help you get started and customize the template to fit your needs.</p>
+                
+                <div class="docs-card">
+                    <h3>🚀 Quick Start</h3>
+                    <ol>
+                        <li>Extract the ZIP file to your computer</li>
+                        <li>Open <code>index.html</code> in your browser to preview</li>
+                        <li>Edit the HTML files to add your content</li>
+                        <li>Customize colors in <code>assets/css/style.css</code></li>
+                        <li>Deploy to your hosting provider</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section id="structure" class="docs-section">
+                <h2>📁 File Structure</h2>
+                <p>The template is organized as follows:</p>
+                
+                <pre><code>portfolio-template/
+│
+├── main-files/
+│   ├── index.html          # Homepage
+│   ├── about.html          # About page
+│   ├── contact.html        # Contact page
+│   └── services.html       # Services & pricing page
+│
+├── assets/
+│   ├── css/
+│   │   ├── style.css       # Main styles
+│   │   └── responsive.css  # Mobile responsive styles
+│   └── js/
+│       └── main.js         # JavaScript functionality
+│
+└── documentation/
+    ├── index.html           # This documentation
+    └── assets/
+        └── css/
+            └── docs.css     # Documentation styles</code></pre>
+            </section>
+            
+            <section id="customization" class="docs-section">
+                <h2>🎨 Customization Guide</h2>
+                
+                <h3>Changing Colors</h3>
+                <p>All colors are defined as CSS variables in <code>assets/css/style.css</code>. Find the <code>:root</code> section at the top of the file:</p>
+                
+                <pre><code>:root {
+    /* Primary accent color (neon green by default) */
+    --color-primary: #00ff88;
+    --color-primary-dark: #00cc6d;
+    --color-primary-light: #4dffaa;
+    
+    /* Background colors */
+    --color-bg-primary: #0a0e1a;
+    --color-bg-secondary: #141927;
+    --color-bg-tertiary: #1e2536;
+    
+    /* Text colors */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #a0aec0;
+    --color-text-muted: #64748b;
+}</code></pre>
+                
+                <div class="docs-tip">
+                    <strong>💡 Tip:</strong> Change only the <code>--color-primary</code> values to use a different accent color (e.g., hot pink #ff006e or electric blue #0ea5e9).
+                </div>
+                
+                <h3>Updating Content</h3>
+                <p>To update your personal information:</p>
+                <ul>
+                    <li><strong>Name & Title:</strong> Edit the hero section in <code>index.html</code></li>
+                    <li><strong>About Text:</strong> Update the about sections in <code>about.html</code></li>
+                    <li><strong>Portfolio Projects:</strong> Modify the portfolio grid in <code>index.html</code></li>
+                    <li><strong>Services & Pricing:</strong> Edit <code>services.html</code></li>
+                    <li><strong>Contact Details:</strong> Update footer and <code>contact.html</code></li>
+                </ul>
+                
+                <h3>Replacing Images</h3>
+                <p>All images use placeholder URLs from Unsplash. Replace them with your own images:</p>
+                <ol>
+                    <li>Create an <code>assets/images/</code> folder</li>
+                    <li>Add your images to this folder</li>
+                    <li>Update image <code>src</code> attributes in HTML files</li>
+                </ol>
+                
+                <pre><code>&lt;!-- Change from: --&gt;
+&lt;img src="https://images.unsplash.com/photo-..." alt="..."&gt;
+
+&lt;!-- To: --&gt;
+&lt;img src="assets/images/your-photo.jpg" alt="..."&gt;</code></pre>
+            </section>
+            
+            <section id="form-setup" class="docs-section">
+                <h2>📧 Linking Forms to Your Email</h2>
+                
+                <div class="docs-warning">
+                    <strong>⚠️ Important:</strong> Pure HTML/CSS/JavaScript cannot send emails directly. You need a backend service or third-party integration.
+                </div>
+                
+                <p>The contact form in <code>contact.html</code> currently shows an alert when submitted. To make it functional, you have several options:</p>
+                
+                <h3>Option 1: Formspree (Recommended - Free & Easy)</h3>
+                <ol>
+                    <li>Go to <a href="https://formspree.io" target="_blank">formspree.io</a> and sign up for free</li>
+                    <li>Create a new form and get your form endpoint</li>
+                    <li>Update the form in <code>contact.html</code>:</li>
+                </ol>
+                
+                <pre><code>&lt;form class="contact-form" 
+      action="https://formspree.io/f/YOUR_FORM_ID" 
+      method="POST"&gt;
+    &lt;!-- Keep all existing form fields --&gt;
+    
+    &lt;!-- Add these hidden fields --&gt;
+    <input type="hidden" name="_subject" value="New contact from portfolio">
+    &lt;input type="hidden" name="_next" value="https://yoursite.com/thank-you.html"&gt;
+&lt;/form&gt;</code></pre>
+                
+                <h3>Option 2: Netlify Forms (If deploying to Netlify)</h3>
+                <p>Simply add <code>netlify</code> attribute to your form:</p>
+                
+                <pre><code>&lt;form class="contact-form" name="contact" netlify&gt;
+    &lt;!-- Keep all existing form fields --&gt;
+&lt;/form&gt;</code></pre>
+                
+                <h3>Option 3: EmailJS (JavaScript-based)</h3>
+                <ol>
+                    <li>Sign up at <a href="https://www.emailjs.com/" target="_blank">emailjs.com</a></li>
+                    <li>Create an email service and template</li>
+                    <li>Add EmailJS SDK and configure in <code>assets/js/main.js</code></li>
+                </ol>
+                
+                <h3>Option 4: Custom Backend</h3>
+                <p>Create your own server using Node.js, PHP, or Python to handle form submissions. This requires server-side programming knowledge.</p>
+            </section>
+            
+            <section id="deployment" class="docs-section">
+                <h2>🚀 Deployment</h2>
+                
+                <p>This template can be deployed to any web hosting service. Here are some popular free options:</p>
+                
+                <div class="docs-card">
+                    <h3>Netlify (Recommended)</h3>
+                    <ol>
+                        <li>Create account at <a href="https://netlify.com" target="_blank">netlify.com</a></li>
+                        <li>Drag and drop your <code>main-files</code> folder</li>
+                        <li>Your site is live instantly with free HTTPS!</li>
+                    </ol>
+                </div>
+                
+                <div class="docs-card">
+                    <h3>Vercel</h3>
+                    <ol>
+                        <li>Sign up at <a href="https://vercel.com" target="_blank">vercel.com</a></li>
+                        <li>Import your project from GitHub or upload directly</li>
+                        <li>Automatic deployments on every update</li>
+                    </ol>
+                </div>
+                
+                <div class="docs-card">
+                    <h3>GitHub Pages</h3>
+                    <ol>
+                        <li>Create a GitHub repository</li>
+                        <li>Upload your files</li>
+                        <li>Enable GitHub Pages in repository settings</li>
+                        <li>Access at <code>username.github.io/repo-name</code></li>
+                    </ol>
+                </div>
+                
+                <div class="docs-tip">
+                    <strong>💡 Pro Tip:</strong> All these platforms offer custom domain support, so you can use your own domain name (e.g., yourname.com).
+                </div>
+            </section>
+            
+            <section id="features" class="docs-section">
+                <h2>✨ Features Included</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h4>🎨 Modern Design</h4>
+                        <p>Dark theme with neon accents, glassmorphism effects, and smooth animations</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📱 Fully Responsive</h4>
+                        <p>Looks perfect on all devices - desktop, tablet, and mobile</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚡ Fast Loading</h4>
+                        <p>Optimized code with no external dependencies</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🔍 SEO Friendly</h4>
+                        <p>Semantic HTML and meta tags for better search rankings</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>✍️ Easy Customization</h4>
+                        <p>CSS variables and well-commented code</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🎭 Smooth Animations</h4>
+                        <p>Scroll animations, typing effects, and interactive elements</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📊 Skills Visualization</h4>
+                        <p>Animated progress bars for showcasing expertise</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🎯 Portfolio Filter</h4>
+                        <p>Category-based project filtering</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💬 Testimonials</h4>
+                        <p>Client reviews section for social proof</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💰 Pricing Tables</h4>
+                        <p>Service packages with detailed features</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📮 Contact Form</h4>
+                        <p>Professional contact form (requires backend setup)</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🌟 Particle Effects</h4>
+                        <p>Animated background particles on hero section</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="support" class="docs-section">
+                <h2>💬 Support & Resources</h2>
+                
+                <div class="docs-card">
+                    <h3>Need Help?</h3>
+                    <p>If you have questions or need assistance:</p>
+                    <ul>
+                        <li>Check this documentation first</li>
+                        <li>Review the commented code in HTML/CSS/JS files</li>
+                        <li>Contact support through your purchase platform</li>
+                    </ul>
+                </div>
+                
+                <div class="docs-card">
+                    <h3>Browser Compatibility</h3>
+                    <p>This template works on:</p>
+                    <ul>
+                        <li>Chrome (latest)</li>
+                        <li>Firefox (latest)</li>
+                        <li>Safari (latest)</li>
+                        <li>Edge (latest)</li>
+                        <li>Mobile browsers (iOS Safari, Chrome Mobile)</li>
+                    </ul>
+                </div>
+                
+                <div class="docs-card">
+                    <h3>Credits & Resources</h3>
+                    <ul>
+                        <li><strong>Fonts:</strong> Google Fonts (Inter, Space Grotesk)</li>
+                        <li><strong>Icons:</strong> Material Design Icons (SVG)</li>
+                        <li><strong>Images:</strong> Unsplash (replace with your own)</li>
+                    </ul>
+                </div>
+                
+                <div class="docs-tip">
+                    <strong>⭐ Enjoying the template?</strong> Please consider leaving a review! Your feedback helps improve future updates.
+                </div>
+            </section>
+            
+            <section class="docs-section">
+                <h2>🎉 You're All Set!</h2>
+                <p>You now have everything you need to create an amazing personal portfolio. Start customizing and make it your own!</p>
+                <p><strong>Good luck with your portfolio! 🚀</strong></p>
+            </section>
+        </main>
+    </div>
+    
+    <script src="assets/js/docs.js"></script>
+</body>
+</html>
